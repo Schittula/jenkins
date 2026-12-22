@@ -1,4 +1,3 @@
-### Jenkins Setup
 
 Partition the disk
 ```
@@ -13,18 +12,26 @@ xfs_growfs /var
 xfs_growfs /home
 ```
 
-Installation commands from Jenkins official doc
-```
-sudo curl -o /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat-stable/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
-# Add required dependencies for the jenkins package
+Installation commands from Jenkins official doc 
+                                            
+sudo rpm --import https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key
+
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+https://pkg.jenkins.io/rpm-stable/jenkins.repo
+
+sudo yum upgrade -y
+
 sudo yum install fontconfig java-21-openjdk -y
+
 sudo yum install jenkins -y
+
 sudo systemctl daemon-reload
-sudo systemctl start jenkins
+
 sudo systemctl enable jenkins
-```
+
+sudo systemctl start jenkins
+
+sudo systemctl status jenkins
 
 #### Plugins:
 * Stage view
